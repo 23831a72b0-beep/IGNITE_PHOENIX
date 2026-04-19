@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "rewrites": [
+    { "source": "/analyze", "destination": "/api/index" },
+    { "source": "/memory", "destination": "/api/index" },
+    { "source": "/memory/:path*", "destination": "/api/index" },
+    { "source": "/feedback/:path*", "destination": "/api/index" },
+    { "source": "/demo/:path*", "destination": "/api/index" },
+    { "source": "/metrics", "destination": "/api/index" },
+    { "source": "/search/:path*", "destination": "/api/index" },
+    { "source": "/deals/:path*", "destination": "/api/index" },
+    { "source": "/followup/:path*", "destination": "/api/index" },
+    { "source": "/crm/:path*", "destination": "/api/index" },
+    { "source": "/assist/:path*", "destination": "/api/index" },
+    { "source": "/tools/:path*", "destination": "/api/index" },
+    { "source": "/interaction/:path*", "destination": "/api/index" }
+  ]
+}
