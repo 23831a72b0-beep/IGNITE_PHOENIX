@@ -1,0 +1,20 @@
+{
+  "name": "deal-agent-openclaw",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "gateway": "openclaw gateway --port 18789 --verbose",
+    "gateway:onboard": "openclaw onboard --install-daemon",
+    "ws:check": "node scripts/check_gateway_ws.mjs",
+    "test": "echo \"No automated tests configured\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@vectorize-io/hindsight-openclaw": "^0.6.5",
+    "openclaw": "2026.4.15",
+    "ws": "^8.20.0"
+  }
+}

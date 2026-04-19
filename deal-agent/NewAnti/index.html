@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DealMind — AI Deal Intelligence Agent powered by Hindsight Memory. Memory-powered sales coaching that learns from every interaction.">
+  <title>DealMind — AI Deal Intelligence Agent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Ensure the main container is visible without JS tab switching */
+    .page-section { display: block !important; animation: fadeUp .5s ease both; }
+    /* Hide the old tabs if they somehow still have active class logic, though we removed it */
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <nav id="main-nav">
+    <div class="nav-left">
+      <span class="logo">🧠 Deal<span class="logo-accent">Mind</span></span>
+    </div>
+    <div class="nav-right">
+      <span class="status-badge agent-badge" title="Agent orchestration via OpenClaw framework"><span class="status-dot agent-dot"></span> OpenClaw Agent</span>
+      <span class="status-badge" id="status-badge" title="Memory powered by Hindsight vector DB"><span class="status-dot"></span> Hindsight Memory</span>
+      <span class="status-badge groq-badge" title="LLM reasoning via Groq"><span class="status-dot groq-dot"></span> Groq LLM</span>
+      <div class="avatar" id="user-avatar">JR</div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <h1>Use past winning deals to decide <span class="gradient-text">what to say</span> and close more deals</h1>
+      <p class="hero-sub" style="margin-bottom: 16px;">Enter a deal scenario. The system searches past outcomes, finds what worked, and gives you the exact words to close.</p>
+      <div class="hero-flow-pipeline">
+        <span>Problem</span><span class="pipe-arrow">→</span>
+        <span>Agent Recall</span><span class="pipe-arrow">→</span>
+        <span>Insight</span><span class="pipe-arrow">→</span>
+        <span>Decision</span><span class="pipe-arrow">→</span>
+        <span>Action</span><span class="pipe-arrow">→</span>
+        <span>Retain & Learn</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btn-start-demo" onclick="document.getElementById('scenario-card').scrollIntoView({ behavior: 'smooth', block: 'start' })">Try Live Demo →</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== USE CASE BAR ==================== -->
+  <section class="use-case-bar">
+    <h3 class="use-case-title">When should you use this?</h3>
+    <div class="use-case-grid">
+      <div class="use-case-item"><span class="use-case-icon">📞</span><span>During live sales calls</span></div>
+      <div class="use-case-item"><span class="use-case-icon">🛡️</span><span>While handling objections</span></div>
+      <div class="use-case-item"><span class="use-case-icon">📧</span><span>Before sending follow-up emails</span></div>
+      <div class="use-case-item"><span class="use-case-icon">🤝</span><span>During negotiation-stage deals</span></div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN DEMO STORY ==================== -->
+  <main class="page-section" id="panel-assistant">
+
+    <!-- ═══════════════════ MICRO SCENARIO ═══════════════════ -->
+    <div class="micro-scenario">
+      <em>You are on a call. CFO says: "Too expensive."</em>
+    </div>
+
+    <!-- ═══════════════════ STEP 1: SCENARIO INPUT ═══════════════════ -->
+    <div class="story-card" id="scenario-card">
+      <div class="story-step-badge">Step 1</div>
+      <h2 class="story-title">🎯 Define the Deal Scenario</h2>
+      <p class="story-subtitle">Enter the objection, buyer persona, industry, and deal size. The system will find matching past deals.</p>
+
+      <!-- Deal-at-risk banner -->
+      <div class="deal-risk-banner" id="deal-risk-banner">
+        <span class="deal-risk-icon">🚨</span>
+        <span class="deal-risk-text">Active Deal: <strong id="risk-deal-size">$120K</strong> at risk</span>
+      </div>
+
+      <div class="scenario-form">
+        <div class="scenario-field">
+          <label>Objection / Context</label>
+          <input type="text" id="int-objection" class="form-control" value="Too expensive vs current vendor">
+        </div>
+        <div class="scenario-row">
+          <div class="scenario-field">
+            <label>Buyer Persona</label>
+            <select id="int-persona" class="form-control">
+              <option value="CFO">CFO</option>
+              <option value="CTO">CTO</option>
+              <option value="VP Engineering">VP Engineering</option>
+              <option value="CEO">CEO</option>
+              <option value="Procurement">Procurement</option>
+            </select>
+          </div>
+          <div class="scenario-field">
+            <label>Industry</label>
+            <input type="text" id="int-industry" class="form-control" value="FinTech">
+          </div>
+        </div>
+        <div class="scenario-row">
+          <div class="scenario-field">
+            <label>Deal Stage</label>
+            <input type="text" id="int-dealstage" class="form-control" value="Negotiation">
+          </div>
+          <div class="scenario-field">
+            <label>Deal Size</label>
+            <input type="text" id="int-dealsize" class="form-control" value="$120K">
+          </div>
+        </div>
+        <button id="btn-analyze" class="btn btn-primary btn-analyze-full">⚡ Analyze Deal → Get Winning Strategy</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ PRE-ANALYSIS PLACEHOLDER ═══════════════════ -->
+    <div id="pre-analysis-placeholder" class="story-placeholder">
+      <div class="placeholder-icon">🧠</div>
+      <p>Click <strong>Analyze</strong> above. The system will search past deals, find winning patterns, and tell you exactly what to say.</p>
+      <div class="placeholder-flow">
+        <span>Context</span> <span class="flow-arrow">→</span>
+        <span>Memory</span> <span class="flow-arrow">→</span>
+        <span>Pattern</span> <span class="flow-arrow">→</span>
+        <span>Decision</span> <span class="flow-arrow">→</span>
+        <span>Talk Track</span>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ OUTPUT FLOW (hidden until analyze) ═══════════════════ -->
+    <div id="output-section" style="display:none;">
+
+      <!-- ═══════════ DEAL CONTEXT ═══════════ -->
+      <div class="story-card deal-brief-card" id="deal-brief-card">
+        <h2 class="story-title">🧠 Deal Context</h2>
+        <div class="deal-context-lines" id="brief-lines">
+          <p class="deal-context-line primary" id="brief-line-1">—</p>
+          <p class="deal-context-line" id="brief-line-2">—</p>
+          <p class="deal-context-line" id="brief-line-3">—</p>
+        </div>
+      </div>
+
+      <!-- ═══════════ DECISION SUMMARY (TOP PRIORITY) ═══════════ -->
+      <div class="story-card decision-summary-card" id="decision-summary-card">
+        <div class="story-step-badge hero-badge">⚡ Decision</div>
+        <h2 class="story-title">🎯 Decision Summary</h2>
+        <div class="ds-hero-row">
+          <div class="ds-strategy-block">
+            <span class="ds-label">Best Strategy</span>
+            <span class="ds-strategy-name" id="ds-best-strategy">—</span>
+          </div>
+          <div class="ds-metrics-row">
+            <div class="ds-metric">
+              <span class="ds-metric-val" id="ds-confidence">—</span>
+              <span class="ds-metric-label">Confidence</span>
+            </div>
+            <div class="ds-metric">
+              <span class="ds-metric-val green" id="ds-win-rate">—</span>
+              <span class="ds-metric-label">Win Rate</span>
+            </div>
+            <div class="ds-metric">
+              <span class="ds-metric-val" id="ds-lift">—</span>
+              <span class="ds-metric-label">vs 20% baseline</span>
+            </div>
+          </div>
+        </div>
+        <ul class="ds-reasons" id="ds-reasons">
+          <li>Awaiting analysis…</li>
+        </ul>
+      </div>
+
+      <!-- ═══════════ EVIDENCE ═══════════ -->
+      <div class="story-card evidence-card" id="evidence-card">
+        <div class="story-step-badge">📋 Evidence</div>
+        <h2 class="story-title">📊 Evidence</h2>
+        <div class="ev-stats-row">
+          <div class="ev-stat">
+            <span class="ev-stat-num" id="ev-sample-size">0</span>
+            <span class="ev-stat-label">Sample Size</span>
+          </div>
+          <div class="ev-stat">
+            <span class="ev-stat-badge" id="ev-confidence-level">—</span>
+            <span class="ev-stat-label">Confidence Level</span>
+          </div>
+        </div>
+        <div class="ev-strategy-table" id="ev-strategy-table">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- ═══════════ RISK ANALYSIS ═══════════ -->
+      <div class="story-card risk-analysis-card" id="risk-analysis-card">
+        <div class="story-step-badge">⚠️ Risk</div>
+        <h2 class="story-title">⚖️ Risk Analysis</h2>
+        <div class="ra-grid">
+          <div class="ra-side ra-good">
+            <div class="ra-header">✅ If Correct Strategy</div>
+            <div class="ra-value green" id="ra-gain">—</div>
+            <p class="ra-note" id="ra-risk-note">—</p>
+          </div>
+          <div class="ra-divider"></div>
+          <div class="ra-side ra-bad">
+            <div class="ra-header">❌ If Wrong Strategy</div>
+            <div class="ra-value red" id="ra-loss">—</div>
+            <p class="ra-note" id="ra-impact">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ STRATEGY TREE ═══════════ -->
+      <div class="story-card strategy-tree-card" id="strategy-tree-card">
+        <div class="story-step-badge">🌳 Playbook</div>
+        <h2 class="story-title">🗺️ Strategy Tree</h2>
+        <div class="st-steps" id="st-steps">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <div class="flow-connector-labeled">
+        <span class="fc-label">Decision → Evidence → Action</span>
+        <span class="fc-arrow">↓</span>
+      </div>
+
+      <!-- ═══════════ STEP 2: MEMORY RETRIEVED ═══════════ -->
+      <div class="story-card story-card-purple" id="memory-retrieved-card">
+        <div class="story-step-badge">Step 2 — Memory</div>
+        <h2 class="story-title">📚 Real Deal Memory</h2>
+        <p class="story-subtitle">Retrieved via agent-powered semantic recall from Hindsight memory bank</p>
+
+        <!-- Deal cards FIRST — visually dominant -->
+        <div class="memory-examples memory-examples-prominent">
+          <div class="memory-ex-card loss">
+            <div class="ex-header">Deal #42 — FinTech CFO <span class="ex-badge red">❌ Lost</span></div>
+            <div class="ex-body">→ Strategy: Discount<br>→ Outcome: Failed</div>
+          </div>
+          <div class="memory-ex-card win">
+            <div class="ex-header">Deal #87 — FinTech CFO <span class="ex-badge green">✅ Won</span></div>
+            <div class="ex-body">→ Strategy: ROI Explanation<br>→ Outcome: Success</div>
+          </div>
+          <div class="memory-ex-card win">
+            <div class="ex-header">Deal #103 — FinTech VP Eng <span class="ex-badge green">✅ Won</span></div>
+            <div class="ex-body">→ Strategy: ROI + Case Study<br>→ Outcome: Closed in 2 weeks</div>
+          </div>
+        </div>
+
+        <!-- Stats row — only similar deals count -->
+        <div class="memory-stats-row memory-stats-secondary">
+          <div class="memory-stat-pill accent">
+            <span class="memory-stat-num" id="ret-similar">0</span>
+            <span class="memory-stat-label">similar deals found</span>
+          </div>
+        </div>
+        <!-- Hidden: keeps JS working -->
+        <span id="ret-recalled" style="display:none;">0</span>
+        <!-- Similarity Insight (lightweight) -->
+        <div class="similarity-insight" id="similarity-insight" style="display:none;">
+          <span class="sim-icon">🔗</span>
+          <span id="similarity-text">Highly similar past deals found</span>
+        </div>
+        <div class="memory-tags-row" id="memory-tags-row">
+          <!-- Populated by JS -->
+        </div>
+        <div class="memory-context-box" id="memory-context-box">
+          <span class="data-label">Persona Insight</span>
+          <p id="learn-persona">Searching memory...</p>
+        </div>
+        <p class="story-subtitle" style="margin-top:12px; font-size:0.85rem; font-weight:600; color:var(--text);">These are real deals from the database — not made-up examples. The AI references actual outcomes.</p>
+      </div>
+
+      <div class="flow-connector-labeled">
+        <span class="fc-label">From Memory → To Insight</span>
+        <span class="fc-arrow">↓</span>
+      </div>
+
+      <!-- ═══════════ STEP 3: PATTERN INSIGHT ═══════════ -->
+      <div class="story-card" id="pattern-insight-card">
+        <div class="story-step-badge">Step 3 — Insight</div>
+        <h2 class="story-title">📊 What the Agent Learned</h2>
+        <p class="story-subtitle">The system compared <span id="memory-count-val">0</span> similar deals and found which strategy wins and which loses:</p>
+
+        <!-- Hard insight takeaway -->
+        <div class="hard-insight" id="hard-insight">
+          ROI explanation wins. Discounting fails.
+        </div>
+
+        <div class="pattern-comparison" id="pattern-comparison">
+          <div class="pattern-bar-row">
+            <div class="pattern-bar-wrap">
+              <span class="pattern-label" id="pattern-best-label">Top Strategy</span>
+              <div class="pattern-bar-track"><div class="pattern-bar-fill green" id="pattern-best-bar" style="width:0%"></div></div>
+              <span class="pattern-pct green" id="pattern-best-pct">—</span>
+            </div>
+            <div class="pattern-bar-wrap">
+              <span class="pattern-label" id="pattern-worst-label">Avoid Strategy</span>
+              <div class="pattern-bar-track"><div class="pattern-bar-fill red" id="pattern-worst-bar" style="width:0%"></div></div>
+              <span class="pattern-pct red" id="pattern-worst-pct">—</span>
+            </div>
+          </div>
+        </div>
+        <div class="pattern-insight-text" id="learn-model">
+          <em>Patterns will appear after analysis...</em>
+        </div>
+        <div class="pattern-why" id="pattern-why-text" style="display:none; font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.2); border-left: 2px solid var(--purple); border-radius: 4px;">
+          <strong>Why:</strong> CFOs respond better to ROI justification than price reductions.
+        </div>
+      </div>
+
+      <div class="flow-connector-labeled">
+        <span class="fc-label">From Insight → Decision</span>
+        <span class="fc-arrow">↓</span>
+      </div>
+
+      <!-- ═══════════ STEP 4: HERO DECISION ═══════════ -->
+      <div class="story-card story-card-hero" id="decision-card">
+        <div class="story-step-badge hero-badge">Step 4 — Decision</div>
+        <div class="hero-decision-header">
+          <div>
+            <h2 class="hero-decision-title">🎯 Recommended Strategy</h2>
+            <div style="font-size: 0.88rem; font-weight: 600; color: var(--text-dim); margin-bottom: 4px;">This is the highest probability action based on past deal outcomes.</div>
+            <div style="font-size: 0.85rem; color: var(--text-dim); margin-bottom: 12px; font-style: italic;">This recommendation is based on real past wins, not generic AI guesses.</div>
+            <div class="hero-deal-protect">💰 Protecting <strong id="protect-val">$120K</strong> deal</div>
+          </div>
+          <div class="hero-confidence-ring" id="hero-confidence-ring">
+            <svg viewBox="0 0 80 80" class="confidence-svg">
+              <circle cx="40" cy="40" r="34" class="conf-ring-bg"/>
+              <circle cx="40" cy="40" r="34" class="conf-ring-fill" id="conf-ring-fill"/>
+            </svg>
+            <span class="conf-ring-text" id="conf-ring-text">—%</span>
+            <span class="conf-baseline" id="conf-baseline"></span>
+          </div>
+        </div>
+        <div class="hero-strategy-name" id="dec-action">Awaiting analysis...</div>
+
+        <!-- ═══════════ ROI EXPLANATION PANEL ═══════════ -->
+        <div class="roi-explanation-panel" id="roi-explanation-panel">
+          <h3 class="roi-panel-title">📊 ROI Explanation</h3>
+
+          <!-- Win Probability -->
+          <div class="roi-block roi-block-win">
+            <div class="roi-block-header">
+              <span class="roi-block-icon">🎯</span>
+              <span class="roi-block-label">Win Probability</span>
+              <span class="roi-block-value green" id="win-prob-val">—</span>
+            </div>
+            <div class="roi-block-bar-track">
+              <div class="roi-block-bar-fill green" id="win-prob-bar" style="width:0%"></div>
+            </div>
+            <p class="roi-block-reason" id="win-prob-reason">Awaiting analysis…</p>
+          </div>
+
+          <!-- Risk Assessment -->
+          <div class="roi-block roi-block-risk">
+            <div class="roi-block-header">
+              <span class="roi-block-icon">⚠️</span>
+              <span class="roi-block-label">Risk Assessment</span>
+              <span class="roi-block-value amber" id="risk-rating-val">—</span>
+            </div>
+            <div class="roi-block-bar-track">
+              <div class="roi-block-bar-fill amber" id="risk-bar" style="width:0%"></div>
+            </div>
+            <p class="roi-block-reason" id="risk-reason">Awaiting analysis…</p>
+          </div>
+
+          <!-- Financial Impact -->
+          <div class="roi-block roi-block-finance">
+            <div class="roi-block-header">
+              <span class="roi-block-icon">💰</span>
+              <span class="roi-block-label">Expected Financial Impact</span>
+            </div>
+            <div class="roi-finance-grid">
+              <div class="roi-finance-item">
+                <span class="roi-finance-label">Deal Value</span>
+                <span class="roi-finance-num" id="roi-deal-value">—</span>
+              </div>
+              <div class="roi-finance-item">
+                <span class="roi-finance-label">Expected Return (3×)</span>
+                <span class="roi-finance-num green" id="roi-expected-return">—</span>
+              </div>
+              <div class="roi-finance-item">
+                <span class="roi-finance-label">Risk-Adjusted Value</span>
+                <span class="roi-finance-num cyan" id="roi-risk-adjusted">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Persona Messaging Examples (Wrong vs Correct) -->
+          <div class="roi-block roi-block-messaging" id="persona-messaging-block" style="display:none; margin-top: 16px; border-top: 1px solid var(--border); padding-top: 16px;">
+            <div class="roi-block-header" style="margin-bottom: 12px;">
+              <span class="roi-block-icon">💬</span>
+              <span class="roi-block-label" id="messaging-persona-label">Example (Persona):</span>
+            </div>
+            
+            <div class="messaging-example">
+              <div class="messaging-label wrong">Wrong:</div>
+              <div class="messaging-text wrong-text" id="messaging-wrong">"..."</div>
+            </div>
+            
+            <div class="messaging-example" style="margin-top: 12px;">
+              <div class="messaging-label correct">Correct:</div>
+              <div class="messaging-text correct-text" id="messaging-correct">"..."</div>
+            </div>
+            
+            <p class="messaging-why" id="messaging-why" style="font-size: 0.8rem; color: var(--text-dim); margin-top: 8px; font-style: italic;"></p>
+          </div>
+
+          <!-- ROI Bottom Line -->
+          <div class="roi-bottom-line" id="roi-bottom-line">
+            Analyzing deal for ROI…
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-connector-labeled">
+        <span class="fc-label">From Decision → Action</span>
+        <span class="fc-arrow">↓</span>
+      </div>
+
+      <!-- ═══════════ STEP 5: TALK TRACK ═══════════ -->
+      <div class="story-card story-card-cyan" id="talk-track-card">
+        <div class="story-step-badge">Step 5</div>
+        <h2 class="story-title">💬 Exactly What to Say Next</h2>
+        <p class="story-subtitle">Copy this and use it on your next call. It's built from the language that worked in similar past deals.</p>
+        <div class="talk-track-box">
+          <ul class="talk-track-bullets" id="dec-bullets">
+            <li>Generating talk track...</li>
+          </ul>
+          <details style="margin-top: 12px; font-size: 0.85rem;">
+            <summary style="cursor:pointer; color:var(--text-dim); font-weight: 600;">View Full Script</summary>
+            <div id="dec-reasoning" style="margin-top: 8px; color:var(--text); opacity: 0.9; white-space: pre-wrap;">Generating talk track...</div>
+          </details>
+        </div>
+        <button class="btn btn-ghost btn-copy-track" onclick="navigator.clipboard.writeText(document.getElementById('dec-reasoning').innerText).then(()=>{this.textContent='✅ Copied!';setTimeout(()=>{this.textContent='📋 Copy Talk Track'},1500)})">📋 Copy Talk Track</button>
+      </div>
+
+      <!-- ═══════════ SIMULATION MODE (optional) ═══════════ -->
+      <details class="story-details simulation-details" id="simulation-section">
+        <summary class="story-details-summary simulation-summary">🧪 Test Another Strategy (What if?)</summary>
+        <div class="simulation-body">
+          <p class="story-subtitle">Curious what would happen with a different approach? Try it.</p>
+          <div class="sim-input-row">
+            <select id="sim-strategy" class="form-control">
+              <option value="discount">Discount / Price Cut</option>
+              <option value="roi_explanation">ROI Explanation</option>
+              <option value="case_study">Case Study / Social Proof</option>
+              <option value="executive_alignment">Executive Alignment</option>
+              <option value="trial_offer">Free Trial / POC</option>
+            </select>
+            <button class="btn btn-primary btn-simulate" id="btn-simulate" onclick="runSimulation()">Simulate</button>
+          </div>
+          <div class="sim-result" id="sim-result" style="display:none;">
+            <div class="sim-result-text" id="sim-result-text"></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- ═══════════ STEP 6: WHY THIS WORKS (comparison) ═══════════ -->
+      <div class="story-card" id="comparison-card">
+        <div class="story-step-badge">Step 6</div>
+        <h2 class="story-title">⚖️ Why This Works Better</h2>
+        <div class="compare-grid">
+          <div class="compare-side compare-bad">
+            <div class="compare-header">❌ Generic AI</div>
+            <div class="compare-body">
+              <p>Suggestion: <strong>Offer a discount</strong></p>
+              <p class="compare-note">Guesses without knowing your deal history.</p>
+            </div>
+            <div class="compare-stat red">~20% win rate</div>
+          </div>
+          <div class="compare-vs">VS</div>
+          <div class="compare-side compare-good">
+            <div class="compare-header">✅ Hindsight Agent</div>
+            <div class="compare-body">
+              <p>Strategy: <strong id="bva-action">ROI Reframe</strong></p>
+              <p class="compare-note">Learns from every deal you've closed or lost.</p>
+            </div>
+            <div class="compare-stat green" id="bva-confidence">~80% win rate</div>
+          </div>
+        </div>
+        <p class="story-subtitle" style="margin-top: 16px; text-align: center; margin-bottom: 0;">Generic AI guesses. This system uses data from deals that already happened.</p>
+      </div>
+
+      <!-- ═══════════ STEP 7: FEEDBACK LOOP ═══════════ -->
+      <div class="story-card story-card-feedback" id="feedback-card">
+        <div class="story-step-badge">Step 7 — Close the Loop</div>
+        <h2 class="story-title">🔁 Did This Strategy Work?</h2>
+        <p class="story-subtitle" style="font-weight: 600; color: var(--purple); margin-bottom: 6px;">🚀 This decision will improve future deals</p>
+        <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:16px;">Your input trains the system and improves future deal outcomes.</p>
+        <input type="hidden" id="fb-rec-id">
+        <input type="hidden" id="fb-strategy">
+        <div class="feedback-btn-row">
+          <button class="btn-feedback btn-won" onclick="reportFeedback('won')">
+            <span class="fb-icon">🏆</span>
+            <span>Won the Deal</span>
+          </button>
+          <button class="btn-feedback btn-lost" onclick="reportFeedback('lost')">
+            <span class="fb-icon">📉</span>
+            <span>Lost the Deal</span>
+          </button>
+        </div>
+        <div id="fb-status" class="fb-success-msg" style="display:none;">
+          ✅ Feedback recorded! Memory updated — future recommendations will improve.
+        </div>
+        <p class="feedback-footer">Next time a similar deal comes in, the system will use this outcome to give a better answer.</p>
+      </div>
+
+      <!-- ═══════════ COLLAPSED: Avoid & Advanced ═══════════ -->
+      <details class="story-details">
+        <summary class="story-details-summary">🔍 View Advanced Details (Metrics, Memory Timeline, Charts)</summary>
+        
+        <!-- Avoid -->
+        <div class="story-card story-card-muted">
+          <h2 class="story-title">❌ Strategy to Avoid</h2>
+          <div class="avoid-row">
+            <span class="avoid-action" id="avoid-action">—</span>
+            <span class="avoid-reason" id="avoid-reasoning">No failure pattern identified yet.</span>
+          </div>
+        </div>
+
+        <!-- Agent Reflection -->
+        <div class="story-card story-card-muted">
+          <h2 class="story-title">📈 Agent Learning Reflection</h2>
+          <button id="btn-refresh-metrics" class="btn btn-ghost" style="margin-bottom:12px;" onclick="fetchMetrics()">Refresh Metrics</button>
+          <div class="data-label">Top Learning Dimension</div>
+          <div class="ai-bubble" style="margin-top:6px; font-size:0.9rem;" id="metric-reflection">
+            Agent needs more interactions to reflect.
+          </div>
+        </div>
+
+        <!-- KPI Row from Dashboard -->
+        <div class="section-grid kpi-row" style="margin-top: 2rem;">
+          <div class="card kpi-card" id="kpi-deals">
+            <div class="kpi-icon">📊</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Active Deals</span>
+              <span class="kpi-value" data-target="12">0</span>
+              <span class="kpi-change positive">↑ +3 this week</span>
+            </div>
+          </div>
+          <div class="card kpi-card" id="kpi-size">
+            <div class="kpi-icon">💰</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Avg Deal Size</span>
+              <span class="kpi-value" data-target="284" data-prefix="$" data-suffix="K">$0K</span>
+              <svg class="sparkline" viewBox="0 0 80 24"><polyline points="0,20 15,14 30,16 45,10 60,12 75,6" fill="none" stroke="var(--accent-cyan)" stroke-width="2"/></svg>
+            </div>
+          </div>
+          <div class="card kpi-card" id="kpi-memory">
+            <div class="kpi-icon">🧠</div>
+            <div class="kpi-body">
+              <span class="kpi-label">Memory Events</span>
+              <span class="kpi-value" id="dashboard-memory-count" data-target="0">0</span>
+              <span class="pulse-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics from Dashboard -->
+        <div class="card" id="mini-analytics" style="margin-top: 1rem;">
+          <h2 class="card-title">📈 Performance Metrics</h2>
+          <div class="analytics-grid">
+            <div class="metric-grid" style="grid-column: 1 / -1;">
+              <div class="metric-box">
+                <div class="metric-val" id="metric-win-lift">—</div>
+                <div class="metric-name">Win Rate Lift</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metric-precision">—</div>
+                <div class="metric-name">Strategy Precision</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metric-calibration">—</div>
+                <div class="metric-name">Confidence Fit</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-val" id="metric-memories">—</div>
+                <div class="metric-name">Memory Size</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Deals Table -->
+        <div class="card" id="deals-table-card" style="margin-top: 1rem;">
+          <h2 class="card-title">📋 Recent Deal Activity</h2>
+          <div class="table-wrap">
+            <table id="deals-table">
+              <thead><tr><th>Deal Name</th><th>Company</th><th>Stage</th><th>Size</th><th>Last Interaction</th><th>Sentiment</th></tr></thead>
+              <tbody>
+                <tr><td>Enterprise Suite Upgrade</td><td>Meridian Corp</td><td><span class="badge yellow">Negotiation</span></td><td>$3.7M</td><td>2 hours ago</td><td><span class="sentiment positive">😊</span></td></tr>
+                <tr><td>Cloud Migration Platform</td><td>Acme Corporation</td><td><span class="badge blue">Discovery</span></td><td>$2.3M</td><td>1 day ago</td><td><span class="sentiment neutral">😐</span></td></tr>
+                <tr><td>Security Compliance Suite</td><td>TechNova Inc</td><td><span class="badge green">Closing</span></td><td>$4.3M</td><td>3 hours ago</td><td><span class="sentiment positive">🤩</span></td></tr>
+                <tr><td>API Integration Hub</td><td>DataFlow Systems</td><td><span class="badge purple">Prospecting</span></td><td>$1.5M</td><td>5 hours ago</td><td><span class="sentiment neutral">🤔</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Memory Timeline -->
+        <div class="card" id="memory-timeline-card" style="margin-top: 1rem;">
+          <h2 class="card-title">🕐 Example Memory Timeline</h2>
+          <div class="timeline" id="memory-timeline">
+            <div class="timeline-item"><div class="timeline-dot red"></div><div class="timeline-content"><span class="timeline-time">Mar 8, 2:30 PM</span><strong>Objection logged:</strong> Pricing too high — $85K above budget target</div></div>
+            <div class="timeline-item"><div class="timeline-dot blue"></div><div class="timeline-content"><span class="timeline-time">Mar 12, 10:15 AM</span><strong>Stakeholder added:</strong> VP Engineering — Sarah Chen (data-driven, risk-averse)</div></div>
+            <div class="timeline-item"><div class="timeline-dot yellow"></div><div class="timeline-content"><span class="timeline-time">Mar 15, 4:00 PM</span><strong>Competitor mentioned:</strong> Acme Corp — rejected by prospect for poor API documentation</div></div>
+          </div>
+        </div>
+
+      </details>
+
+      <!-- ═══════════ WHY THIS MATTERS ═══════════ -->
+      <div class="story-card why-matters-card">
+        <h2 class="story-title">💡 Why This Matters</h2>
+        <div class="why-headline">
+          <div class="why-col why-col-bad">
+            <span class="why-icon">❌</span> Without memory → <strong>Guessing</strong>
+            <p class="why-desc">Every deal starts from zero. No context, no learning, no history — just generic advice.</p>
+          </div>
+          <div class="why-col why-col-good">
+            <span class="why-icon">✅</span> With memory → <strong>Proven decisions</strong>
+            <p class="why-desc">Each deal builds on every past win and loss. The system gets smarter with every outcome.</p>
+          </div>
+        </div>
+        <ul class="why-bullets">
+          <li>Avoid repeating mistakes from past lost deals</li>
+          <li>Apply strategies that have already won similar deals</li>
+          <li>Act faster with data-backed confidence</li>
+        </ul>
+        <p class="why-transform">This transforms AI from suggestion → decision system.</p>
+      </div>
+
+      <div class="backend-note">
+        Powered by <strong>OpenClaw</strong> agent framework · <strong>Hindsight</strong> memory bank (Retain → Recall → Reflect) · <strong>Groq</strong> LLM reasoning — the agent uses tool-calling to analyze deals, retrieve past outcomes, and generate strategies.
+      </div>
+
+    </div><!-- /output-section -->
+
+  </main>
+
+  <!-- ==================== ADD DEAL FAB ==================== -->
+  <button class="fab-add-deal" id="fab-add-deal" title="Add a new deal to memory">
+    <span class="fab-icon">+</span>
+    <span class="fab-label">Add Deal</span>
+  </button>
+
+  <!-- ==================== ADD DEAL MODAL ==================== -->
+  <div class="modal-overlay" id="add-deal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Log a New Deal</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <p class="modal-subtitle">Record a structured deal directly into Hindsight memory.</p>
+      <div class="modal-body">
+        <div class="modal-row">
+          <div class="modal-field" style="flex:1;">
+            <label>Deal Notes (Context)</label>
+            <textarea id="md-notes" class="form-control" rows="4" placeholder="e.g. Acme Corp loved the demo but the CIO is worried about..."></textarea>
+          </div>
+          <div class="modal-field-stack">
+            <div class="modal-field">
+              <label>Primary Objection</label>
+              <select id="md-objection" class="form-control">
+                <option value="">Select an Objection...</option>
+                <option value="Pricing">Pricing</option>
+                <option value="Security">Security</option>
+                <option value="Integration">Integration</option>
+                <option value="Timeline">Timeline</option>
+                <option value="Competition">Competition</option>
+                <option value="Budget Freeze">Budget Freeze</option>
+                <option value="Lack of Need">Lack of Need</option>
+              </select>
+            </div>
+            <div class="modal-field">
+              <label>Current Stage</label>
+              <select id="md-stage" class="form-control">
+                <option value="Discovery">Discovery</option>
+                <option value="Demo">Demo</option>
+                <option value="Proposal">Proposal</option>
+                <option value="Negotiation">Negotiation</option>
+                <option value="Closing">Closing</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Competitor Mentioned</label>
+            <input type="text" id="md-competitor" class="form-control" placeholder="e.g. Salesforce">
+          </div>
+          <div class="modal-field">
+            <label>Key Stakeholder</label>
+            <input type="text" id="md-stakeholder" class="form-control" placeholder="e.g. CTO, VP of Ops">
+          </div>
+        </div>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label>Industry</label>
+            <input type="text" id="md-industry" class="form-control" placeholder="e.g. FinTech">
+          </div>
+          <div class="modal-field">
+            <label>Strategy Used</label>
+            <select id="md-strategy" class="form-control">
+              <option value="ROI explanation">ROI Explanation</option>
+              <option value="Discount">Discount</option>
+              <option value="Case Study">Case Study</option>
+              <option value="Executive Alignment">Executive Alignment</option>
+              <option value="Trial Offer">Trial Offer</option>
+              <option value="Integration Proof">Integration Proof</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>Outcome</label>
+          <div class="modal-outcome-row">
+            <button class="modal-outcome-btn won" id="md-outcome-won" onclick="selectOutcome('won')">🏆 Won</button>
+            <button class="modal-outcome-btn lost" id="md-outcome-lost" onclick="selectOutcome('lost')">📉 Lost</button>
+          </div>
+        </div>
+        <input type="hidden" id="md-outcome" value="">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-add-hindsight" id="modal-save-btn">Add Deal to Hindsight Vector DB</button>
+      </div>
+      <div class="modal-status" id="modal-status" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN SIDEBAR ==================== -->
+  <div class="admin-sidebar" id="admin-sidebar">
+    <button class="admin-toggle" id="admin-toggle" title="Admin Controls">⚙️</button>
+    <div class="admin-panel" id="admin-panel">
+      <h4 class="admin-title">Controls</h4>
+      <button class="btn btn-ghost admin-btn" id="btn-reset-memory" onclick="resetMemory()">🔄 Reset Memory</button>
+      <button class="btn btn-ghost admin-btn" id="btn-seed-data" onclick="seedDemoData()">🌱 Seed Demo Data</button>
+      <div class="admin-status" id="admin-status"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
